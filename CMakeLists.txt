@@ -10,7 +10,7 @@ set(BOARD_ROOT ${CMAKE_CURRENT_SOURCE_DIR})
 
 
 find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
-project(vcu)
+project(z_telemetry_board)
 
 # Add include/ directory to include paths
 target_include_directories(app PRIVATE
