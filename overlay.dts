@@ -1,0 +1,32 @@
+/*
+ * Console and logging over the Teensy's USB port.
+ *
+ * my_teensy40.dts defines "zephyr_udc0: &usb1" (the OTG1 controller wired to
+ * the board's USB connector), so adding a CDC ACM UART node there and pointing
+ * the chosen console at it turns the USB port into a COM port on the host.
+ *
+ * Log output goes to both the USB COM port and LPUART6 (Teensy pins 0/1) via
+ * the multi-UART log backend: USB is the port you normally watch, and LPUART6
+ * is the fallback that still works if USB ever fails to enumerate. Once USB is
+ * proven reliable, drop &lpuart6 from "uarts" - polling a second UART caps the
+ * log backend at that UART's line rate (~11.5 kB/s at 115200).
+ */
+
+/ {
+	chosen {
+		zephyr,console = &cdc_acm_console_uart;
+		zephyr,shell-uart = &cdc_acm_console_uart;
+		zephyr,log-uart = &log_uarts;
+	};
+
+	log_uarts: log-uarts {
+		compatible = "zephyr,log-uart";
+		uarts = <&cdc_acm_console_uart &lpuart6>;
+	};
+};
+
+&zephyr_udc0 {
+	cdc_acm_console_uart: cdc-acm-uart {
+		compatible = "zephyr,cdc-acm-uart";
+	};
+};

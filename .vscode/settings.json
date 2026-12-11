@@ -7,8 +7,6 @@
     "editor.codeActionsOnSave": {
         "source.organizeImports": "never"
     },
-    "C_Cpp.intelliSenseEngine": "disabled",
-    "C_Cpp.errorSquiggles": "disabled",
 
     // Still provide compile_commands.json in case anything else looks for it
     "C_Cpp.default.compileCommands": "${workspaceFolder}/build/compile_commands.json",
@@ -37,7 +35,7 @@
     "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd",
     "editor.formatOnSave": true,
     "[cpp]": {
-        "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
+        "editor.defaultFormatter": "ms-vscode.cpptools"
     },
 
     "editor.snippetSuggestions": "inline",

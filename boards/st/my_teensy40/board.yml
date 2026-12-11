@@ -1,0 +1,6 @@
+boards:
+  - name: my_teensy40
+    full_name: Teensy 4.0
+    vendor: pjrc
+    socs:
+      - name: mimxrt1062
